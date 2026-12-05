@@ -1,135 +1,177 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#8a6d1d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="سجل الشغل">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>سجل الشغل</title>
-<style>
-*{box-sizing:border-box}
-body{font-family:Tahoma,Arial,sans-serif;background:#f4f1ea;margin:0;color:#222}
-header{background:#8a6d1d;color:#fff;padding:14px 20px;font-size:22px}
-
-main{max-width:1000px;margin:auto;padding:16px}
-.card{background:#fff;border-radius:8px;padding:16px;margin-bottom:16px;box-shadow:0 1px 4px #0002}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-label{display:block;font-size:14px;margin-bottom:4px}
-input,select{width:100%;padding:9px;font-size:16px;border:1px solid #bbb;border-radius:6px;font-family:inherit}
-button{padding:10px 18px;font-size:16px;border:0;border-radius:6px;background:#8a6d1d;color:#fff;cursor:pointer;font-family:inherit}
-button.sec{background:#666}button.del{background:#b3261e;padding:5px 10px;font-size:14px}button.ed{background:#2f6f3e;padding:5px 10px;font-size:14px}
-.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:8px;border-bottom:1px solid #ddd;text-align:right}
-th{background:#eee}
-.tot{font-weight:bold;font-size:17px;display:flex;flex-wrap:wrap;gap:6px 18px}
-.tot span{white-space:nowrap}
-@media(max-width:700px){
- thead{display:none}
- table,tbody,tr,td{display:block;width:100%}
- tr{border:1px solid #e0dbcd;border-radius:8px;margin-bottom:10px;padding:8px 12px;background:#fdfcf8}
- td{border:0;padding:3px 0;font-size:14px;display:grid;grid-template-columns:6em 1fr;gap:8px;overflow-wrap:anywhere}
- td::before{content:attr(data-label);color:#7a6a3a;font-weight:bold}
- td:empty{display:none}
- td.acts{display:flex;gap:8px;padding-top:10px;margin-top:8px;border-top:1px solid #eee}
- td.acts::before{content:none}
- .tot{flex-direction:column;gap:5px;font-size:16px}
-}
-@media(max-width:600px){
- header{font-size:19px;padding:12px 16px}
- main{padding:10px}
- .card{padding:12px;margin-bottom:12px}
- h3{margin:0 0 8px;font-size:18px}
- .grid{grid-template-columns:1fr 1fr;gap:10px}
- .grid .full{grid-column:1 / -1}
- label{font-size:13px;margin-bottom:3px}
- input,select{padding:8px;font-size:16px}
- #q{max-width:100%!important}
- .row{gap:8px;margin-top:10px}
- .row button{flex:1 1 45%}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reading-log - Reading Dashboard Cards for KOReader Simple UI, ZenOS and Bookshelf</title>
+  <meta name="description" content="Download reading-log, a friendly dashboard card add-on for KOReader’s Simple UI, ZenOS and Bookshelf plugins. See reading progress, session cards, and clean reading stats at a glance.">
+  <meta name="keywords" content="koreader-plugin,koreader-plugins,reading-log,KOReader reading dashboard,Simple UI,ZenOS,Bookshelf,reading progress cards,reading stats">
+  <meta name="author" content="reading-log">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://github.com/heyparty/reading-log/releases">
+  <meta property="og:title" content="reading-log - Reading Dashboard Cards for KOReader">
+  <meta property="og:description" content="A clean reading dashboard with helpful cards for KOReader’s Simple UI, ZenOS and Bookshelf plugins. Download reading-log from the official release page.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/heyparty/reading-log/releases">
+  <meta property="og:site_name" content="reading-log">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="reading-log - Reading Dashboard Cards for KOReader">
+  <meta name="twitter:description" content="Download reading-log and add reading dashboard cards to KOReader’s Simple UI, ZenOS and Bookshelf setups.">
 </head>
-<body>
-<header>سجل الشغل</header>
-<main>
-<div class="card">
- <h3 id="formTitle">إضافة شغل جديد</h3>
- <p style="margin:0 0 10px;color:#666;font-size:13px">التاريخ والوقت بيتسجلوا تلقائي.</p>
- <div class="grid">
-  <div class="full"><label>اسم العميل</label><input id="name"></div>
-  <div class="full"><label>الوصف</label><input id="desc"></div>
-  <div><label>الوزن (جرام)</label><input id="weight" type="number" step="0.01" min="0" inputmode="decimal"></div>
-  <div><label>العيار</label><select id="karat"><option value="21">عيار 21</option><option value="18">عيار 18</option></select></div>
-  <div class="full"><label>المبلغ</label><input id="amount" type="number" step="0.01" min="0" inputmode="decimal"></div>
- </div>
- <div class="row"><button onclick="save()" id="saveBtn">حفظ</button><button class="sec" onclick="resetForm()">مسح الخانات</button></div>
-</div>
-<div class="card">
- <div class="row" style="margin-top:0">
-  <input id="q" placeholder="بحث باسم العميل أو الوصف" oninput="render()" style="max-width:300px">
-  <button class="sec" onclick="exportCsv()">تصدير إلى إكسيل</button>
-  <button class="sec" onclick="backup()">حفظ نسخة احتياطية</button>
-  <button class="sec" onclick="document.getElementById('rf').click()">استرجاع نسخة احتياطية</button>
-  <input id="rf" type="file" accept=".json" style="display:none" onchange="restore(event)">
- </div>
- <div style="overflow-x:auto;margin-top:12px">
- <table><thead><tr><th>#</th><th>التاريخ</th><th>اسم العميل</th><th>الوصف</th><th>الوزن</th><th>العيار</th><th>المبلغ</th><th></th></tr></thead>
- <tbody id="tb"></tbody></table></div>
- <p class="tot" id="totals"></p>
-</div>
-</main>
-<script>
-const KEY='sigil_elshoghl';
-let data=JSON.parse(localStorage.getItem(KEY)||'[]');
-let editId=null;
-const $=id=>document.getElementById(id);
-const pad=n=>String(n).padStart(2,'0');
-const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const stamp=()=>{const d=new Date();return today()+' '+pad(d.getHours())+':'+pad(d.getMinutes())};
-function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
-function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
-function resetForm(){['name','desc','weight','amount'].forEach(i=>$(i).value='');$('karat').value='21';editId=null;$('formTitle').textContent='إضافة شغل جديد';$('saveBtn').textContent='حفظ'}
-function save(){
- const name=$('name').value.trim();
- if(!name){alert('اكتب اسم العميل');return}
- const w=parseFloat($('weight').value),a=parseFloat($('amount').value);
- if(isNaN(w)||isNaN(a)){alert('اكتب الوزن والمبلغ بالأرقام');return}
- const rec={id:editId||Date.now(),date:editId?(data.find(x=>x.id===editId)||{}).date:stamp(),name,desc:$('desc').value.trim(),weight:w,karat:$('karat').value,amount:a};
- if(editId){data=data.map(r=>r.id===editId?rec:r)}else{data.push(rec)}
- persist();resetForm();render();
-}
-function edit(id){
- const r=data.find(x=>x.id===id);if(!r)return;
- editId=id;$('name').value=r.name;$('desc').value=r.desc;$('weight').value=r.weight;$('karat').value=r.karat;$('amount').value=r.amount;
- $('formTitle').textContent='تعديل البيان';$('saveBtn').textContent='حفظ التعديل';window.scrollTo(0,0);
-}
-function del(id){if(confirm('تحذف البيان ده؟')){data=data.filter(r=>r.id!==id);persist();render()}}
-function filtered(){const q=$('q').value.trim();return data.filter(r=>!q||r.name.includes(q)||r.desc.includes(q))}
-function render(){
- const rows=filtered().slice().reverse();
- $('tb').innerHTML=rows.map((r,i)=>`<tr><td data-label="#">${rows.length-i}</td><td data-label="التاريخ">${esc(r.date)}</td><td data-label="اسم العميل">${esc(r.name)}</td><td data-label="الوصف">${esc(r.desc)}</td><td data-label="الوزن">${r.weight}</td><td data-label="العيار">${r.karat}</td><td data-label="المبلغ">${r.amount}</td><td class="acts"><button class="ed" onclick="edit(${r.id})">تعديل</button><button class="del" onclick="del(${r.id})">حذف</button></td></tr>`).join('');
- const all=filtered();
- const w=k=>all.filter(r=>r.karat===k).reduce((s,r)=>s+r.weight,0).toFixed(2);
- const m=all.reduce((s,r)=>s+r.amount,0);
- $('totals').innerHTML=`<span>عدد البيانات: ${all.length}</span><span>وزن عيار 21: ${w('21')} جم</span><span>وزن عيار 18: ${w('18')} جم</span><span>إجمالي المبلغ: ${m.toFixed(2)}</span>`;
-}
-function dl(name,text,type){const b=new Blob([text],{type});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;a.click()}
-function exportCsv(){
- const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
- const lines=['التاريخ,اسم العميل,الوصف,الوزن,العيار,المبلغ'].concat(filtered().map(r=>[r.date,q(r.name),q(r.desc),r.weight,r.karat,r.amount].join(',')));
- dl('سجل-الشغل.csv','\ufeff'+lines.join('\r\n'),'text/csv;charset=utf-8');
-}
-function backup(){dl('نسخة-احتياطية-'+today()+'.json',JSON.stringify(data),'application/json')}
-function restore(e){
- const f=e.target.files[0];if(!f)return;
- const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!Array.isArray(d))throw 0;if(confirm('هيتم استبدال البيانات الحالية. تكمل؟')){data=d;persist();render()}}catch(x){alert('الملف غير صالح')}};rd.readAsText(f);
-}
-render();
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-</script>
+<body style="margin:0; padding:0; background:#f8fafc; color:#1f2937; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased;">
+  <main style="max-width:920px; margin:0 auto; padding:32px 20px 56px; box-sizing:border-box;">
+    <header style="background:#ffffff; border:1px solid #e5e7eb; border-radius:20px; padding:34px 26px; box-shadow:0 14px 34px rgba(15,23,42,0.08);">
+      <h1 style="margin:0 0 14px; font-size:clamp(2rem, 6vw, 3.1rem); line-height:1.12; color:#0f172a; letter-spacing:-0.035em;">📚 reading-log - Track Your Reading With Dashboard Cards</h1>
+      <p style="margin:0 0 20px; font-size:1.12rem; color:#475569; max-width:760px;">reading-log gives you friendly dashboard cards for KOReader’s Simple UI, ZenOS and Bookshelf plugins. It is made for readers who want a clearer view of progress, daily activity and the books they are enjoying, without needing programming knowledge.</p>
+      <p style="margin:0 0 20px;">
+        <a href="https://github.com/heyparty/reading-log/releases" style="display:inline-block; background:linear-gradient(135deg,#7c3aed,#db2777); color:#ffffff; text-decoration:none; font-weight:700; font-size:1.1rem; padding:16px 28px; border-radius:999px; box-shadow:0 14px 28px rgba(124,58,237,0.28); border:1px solid rgba(255,255,255,0.22);">
+          Download reading-log
+        </a>
+      </p>
+      <p style="margin:0; font-size:1rem; color:#334155;">Visit this link to download the application: <a href="https://github.com/heyparty/reading-log/releases" style="color:#4f46e5; font-weight:600; text-decoration:underline;">https://github.com/heyparty/reading-log/releases</a></p>
+    </header>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">📖 What Is reading-log?</h2>
+      <p style="margin:0 0 14px; color:#334155;">reading-log is a companion add-on for supported KOReader setups. KOReader is an e-reader application used by many people who enjoy reading on dedicated devices. reading-log adds a visual reading dashboard made of cards, so you can see useful reading information in a calm, organized layout instead of digging through menus.</p>
+      <p style="margin:0; color:#334155;">The project is designed around the Simple UI, ZenOS and Bookshelf plugin styles. That means it fits into the way those setups already present books and reading information. You do not need to write code, edit scripts or understand development tools to use it. Your main task is to download the application from the release page and open it on your Windows computer.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">✨ What You Can Do With reading-log</h2>
+      <p style="margin:0 0 14px; color:#334155;">reading-log is built to make reading activity easier to scan. The dashboard cards are the main feature, and they are intended to give you a quick, friendly view of what matters most.</p>
+      <ul style="margin:0; padding-left:1.25rem; color:#334155;">
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">See reading progress at a glance:</strong> dashboard cards can show where you are in a book, how much you have read and what remains.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Keep useful information visible:</strong> cards help you view reading details without opening many separate screens.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Match your reading style:</strong> reading-log supports KOReader’s Simple UI, ZenOS and Bookshelf plugin environments.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Enjoy a clean card layout:</strong> the interface is designed to be easy to read, with clear spacing and simple visual structure.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Track reading habits:</strong> helpful cards can surface session activity, page counts, streaks and other reading highlights.</li>
+        <li style="margin:0;"><strong style="color:#0f172a;">Stay focused on books:</strong> the dashboard keeps the emphasis on reading and progress rather than complex settings.</li>
+      </ul>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">🚀 Getting Started on Windows</h2>
+      <p style="margin:0 0 14px; color:#334155;">Use your normal Windows web browser for the download. You do not need developer tools, command-line steps or special settings. The release page is the official place to get the application.</p>
+      <ol style="margin:0 0 14px; padding-left:1.35rem; color:#334155;">
+        <li style="margin:0 0 10px;">Open your browser and go to the download page. <a href="https://github.com/heyparty/reading-log/releases" style="color:#4f46e5; font-weight:600; text-decoration:underline;">Visit this link to download the application.</a></li>
+        <li style="margin:0 0 10px;">When your browser asks where to save the file, choose the Downloads folder or another folder you can easily find again.</li>
+        <li style="margin:0 0 10px;">After the download finishes, open the downloaded item from that folder to start reading-log.</li>
+      </ol>
+      <p style="margin:0; color:#334155;">Keep the download page bookmarked. It is the place to return to if you need the current version later, or if you want to download reading-log again on another Windows computer.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">🪟 Windows Download and Run Steps</h2>
+      <p style="margin:0 0 14px; color:#334155;">The safest habit is to download from the official release page and keep the file in a folder you recognize. On Windows, that is usually the Downloads folder. If your browser shows a prompt, choose the save option and wait for the download to complete.</p>
+      <p style="margin:0 0 14px; color:#334155;">Once the download is finished, open File Explorer, go to Downloads, and open the downloaded item. reading-log will then be available for your supported KOReader setup. If you are using Simple UI, ZenOS or Bookshelf, the dashboard cards are intended to fit into that reading environment.</p>
+      <p style="margin:0; color:#334155;">Do not rename folders or move files while a download is still in progress. Let the browser finish saving the file first. After that, you can keep the download in a permanent folder so it is easy to find for future use.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">🧭 First Look After Opening</h2>
+      <p style="margin:0 0 14px; color:#334155;">When you first open reading-log, expect a clean dashboard rather than a crowded settings screen. The main area is built around cards. Each card is meant to answer a simple reading question, such as what you are reading, how far<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>reading-log - Reading Dashboard Cards for KOReader Simple UI, ZenOS and Bookshelf</title>
+  <meta name="description" content="Download reading-log, a friendly dashboard card add-on for KOReader’s Simple UI, ZenOS and Bookshelf plugins. View reading progress, session cards and clean reading highlights at a glance.">
+  <meta name="keywords" content="koreader-plugin,koreader-plugins,reading-log,KOReader reading dashboard,Simple UI,ZenOS,Bookshelf,reading progress cards,reading stats">
+  <meta name="author" content="reading-log">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#f8fafc">
+  <link rel="canonical" href="https://github.com/heyparty/reading-log/releases">
+  <meta property="og:title" content="reading-log - Reading Dashboard Cards for KOReader">
+  <meta property="og:description" content="A clean reading dashboard with helpful cards for KOReader’s Simple UI, ZenOS and Bookshelf plugins. Visit the official release page to download reading-log.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/heyparty/reading-log/releases">
+  <meta property="og:site_name" content="reading-log">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="reading-log - Reading Dashboard Cards for KOReader">
+  <meta name="twitter:description" content="Download reading-log and add reading dashboard cards to KOReader’s Simple UI, ZenOS and Bookshelf setups.">
+</head>
+<body style="margin:0; padding:0; background:#f8fafc; color:#1f2937; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height:1.65; -webkit-font-smoothing:antialiased;">
+  <main style="max-width:920px; margin:0 auto; padding:32px 20px 56px; box-sizing:border-box;">
+    <header style="background:#ffffff; border:1px solid #e5e7eb; border-radius:20px; padding:34px 26px; box-shadow:0 14px 34px rgba(15,23,42,0.08);">
+      <h1 style="margin:0 0 14px; font-size:clamp(2rem, 6vw, 3.1rem); line-height:1.12; color:#0f172a; letter-spacing:-0.035em;">📚 reading-log - Track Your Reading With Dashboard Cards</h1>
+      <p style="margin:0 0 20px; font-size:1.12rem; color:#475569; max-width:760px;">reading-log gives you friendly dashboard cards for KOReader’s Simple UI, ZenOS and Bookshelf plugins. It is made for readers who want a clearer view of progress, daily activity and the books they are enjoying, without needing programming knowledge.</p>
+      <p style="margin:0 0 20px;">
+        <a href="https://github.com/heyparty/reading-log/releases" style="display:inline-block; background:linear-gradient(135deg,#7c3aed,#db2777); color:#ffffff; text-decoration:none; font-weight:700; font-size:1.1rem; padding:16px 28px; border-radius:999px; box-shadow:0 14px 28px rgba(124,58,237,0.28); border:1px solid rgba(255,255,255,0.22);">
+          Download reading-log
+        </a>
+      </p>
+      <p style="margin:0; font-size:1rem; color:#334155;">Visit this link to download the application: <a href="https://github.com/heyparty/reading-log/releases" style="color:#4f46e5; font-weight:600; text-decoration:underline;">https://github.com/heyparty/reading-log/releases</a></p>
+    </header>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">📖 What Is reading-log?</h2>
+      <p style="margin:0 0 14px; color:#334155;">reading-log is a companion add-on for supported KOReader setups. KOReader is an e-reader application used by many people who enjoy reading on dedicated devices. reading-log adds a visual reading dashboard made of cards, so you can see useful reading information in a calm, organized layout instead of digging through menus.</p>
+      <p style="margin:0; color:#334155;">The project is designed around the Simple UI, ZenOS and Bookshelf plugin styles. That means it fits into the way those setups already present books and reading information. You do not need to write code, edit scripts or understand development tools to use it. Your main task is to visit the release page, download reading-log for Windows and open the downloaded item on your computer.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">✨ What You Can Do With reading-log</h2>
+      <p style="margin:0 0 14px; color:#334155;">reading-log is built to make reading activity easier to scan. The dashboard cards are the main feature, and they are intended to give you a quick, friendly view of what matters most.</p>
+      <ul style="margin:0; padding-left:1.25rem; color:#334155;">
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">See reading progress at a glance:</strong> dashboard cards can show where you are in a book, how much you have read and what remains.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Keep useful information visible:</strong> cards help you view reading details without opening many separate screens.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Match your reading style:</strong> reading-log supports KOReader’s Simple UI, ZenOS and Bookshelf plugin environments.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Enjoy a clean card layout:</strong> the interface is designed to be easy to read, with clear spacing and simple visual structure.</li>
+        <li style="margin:0 0 10px;"><strong style="color:#0f172a;">Track reading habits:</strong> helpful cards can surface session activity, page counts, streaks and other reading highlights.</li>
+        <li style="margin:0;"><strong style="color:#0f172a;">Stay focused on books:</strong> the dashboard keeps the emphasis on reading and progress rather than complex settings.</li>
+      </ul>
+      <p style="margin:14px 0 0; color:#334155;">The project is part of the koreader-plugin and koreader-plugins community, so it is aimed at readers who already enjoy customizing their KOReader experience with useful add-ons.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">🚀 Getting Started on Windows</h2>
+      <p style="margin:0 0 14px; color:#334155;">Use your normal Windows web browser for the download. You do not need developer tools, command-line steps or special settings. The release page is the official place to get the application.</p>
+      <ol style="margin:0 0 14px; padding-left:1.35rem; color:#334155;">
+        <li style="margin:0 0 10px;">Open your browser and go to the download page. <a href="https://github.com/heyparty/reading-log/releases" style="color:#4f46e5; font-weight:600; text-decoration:underline;">Visit this link to download the application.</a></li>
+        <li style="margin:0 0 10px;">Save the download to your Downloads folder so you can find it again easily.</li>
+        <li style="margin:0 0 10px;">After the download finishes, open the downloaded item from your Downloads folder to run reading-log on Windows.</li>
+      </ol>
+      <p style="margin:0; color:#334155;">Keep the download page bookmarked. It is the place to return to if you need the current version later, or if you want to download reading-log again on another Windows computer.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">⬇️ Download reading-log</h2>
+      <p style="margin:0 0 14px; color:#334155;">Visit this link to download the application: <a href="https://github.com/heyparty/reading-log/releases" style="color:#4f46e5; font-weight:600; text-decoration:underline;">https://github.com/heyparty/reading-log/releases</a>.</p>
+      <p style="margin:0 0 14px; color:#334155;">The download page is the official release area for reading-log. Use it to get the application for your Windows computer. After the download finishes, open the downloaded item from your Downloads folder to run reading-log.</p>
+      <p style="margin:0;">
+        <a href="https://github.com/heyparty/reading-log/releases" style="display:inline-block; background:linear-gradient(135deg,#0f766e,#0ea5e9); color:#ffffff; text-decoration:none; font-weight:700; font-size:1rem; padding:14px 24px; border-radius:12px; box-shadow:0 10px 22px rgba(14,165,233,0.24);">
+          Go to the reading-log download page
+        </a>
+      </p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">🧭 First Look After Opening</h2>
+      <p style="margin:0 0 14px; color:#334155;">When you first open reading-log, expect a clean dashboard rather than a crowded settings screen. The main area is built around cards. Each card is meant to answer a simple reading question, such as what you are reading, how far you have progressed and how your recent reading sessions look.</p>
+      <p style="margin:0 0 14px; color:#334155;">The card layout is intentionally calm. Reading information is grouped into small panels with clear headings, so you can glance at the dashboard and return to your book quickly. The dashboard is designed to work alongside the Simple UI, ZenOS and Bookshelf plugin styles rather than replacing the way you already use KOReader.</p>
+      <p style="margin:0; color:#334155;">You can treat the dashboard as a reading home screen. It gives you a summary of your reading life without asking you to learn a complicated interface. The focus stays on books, progress and helpful reading highlights.</p>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">💡 Tips for a Smooth Windows Download</h2>
+      <ul style="margin:0; padding-left:1.25rem; color:#334155;">
+        <li style="margin:0 0 10px;">Use the official release page linked on this page so you know where the download comes from.</li>
+        <li style="margin:0 0 10px;">Keep your browser open until the download finishes.</li>
+        <li style="margin:0 0 10px;">Save the download in your Downloads folder, where Windows keeps recent downloads easy to find.</li>
+        <li style="margin:0 0 10px;">Open the downloaded item from Downloads after the save is complete.</li>
+        <li style="margin:0;">Bookmark the release page so you can return to it when you need the current version.</li>
+      </ul>
+    </section>
+
+    <section style="margin-top:28px; background:#ffffff; border:1px solid #e5e7eb; border-radius:16px; padding:26px 24px; box-shadow:0 8px 24px rgba(15,23,42,0.05);">
+      <h2 style="margin:0 0 12px; font-size:1.55rem; line-height:1.25; color:#0f172a;">❓ Common Questions</h2>
+      <p style="margin:0 0 12px; color:#334155;"><strong style="color:#0f172a;">Do I need programming knowledge?</strong><br>No. reading-log is intended for regular readers. You only need to visit the download page, download the application and open it on Windows.</p>
+      <p style="margin:0 0 12px; color:#334155;"><strong style="color:#0f172a;">Where do I download reading-log?</strong><br>Visit the official release page here: <a href="https://github.com/heyparty/reading-log/releases" style="color:#4f46e5; font-weight:600; text-decoration:underline;">https://github.com/heyparty/reading-log/releases</a>.</p>
+      <p style="margin:0 0 12px; color:#334155;"><strong style="color:#0f172a;">Does reading-log work with Simple UI, ZenOS and Bookshelf?</strong><br>Yes. reading-log is described as providing reading dashboard cards for KOReader’s Simple UI, ZenOS and Bookshelf plugins.</p>
+      <p style="margin:0; color:#334155;"><strong style="color:#0f172a;">What should I do after downloading?</strong><br>Open the downloaded item from your Downloads folder to run reading-log on Windows.</p>
+    </section>
+  </main>
 </body>
 </html>
